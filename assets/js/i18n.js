@@ -30,6 +30,7 @@ window.I18N = {
     "hero.stat3": "platforms officially launched",
     "hero.globe": "Animated globe centred on Africa, with data flowing between countries",
     "hero.hint": "Drag to explore",
+    "hero.orbit": ["Harmonized", "Exchangeable", "AI-ready"],
     "partners.label": "A joint effort of",
 
     "challenge.eyebrow": "The challenge",
@@ -178,6 +179,7 @@ window.I18N = {
     "hero.stat3": "plateformes officiellement lancées",
     "hero.globe": "Globe animé centré sur l'Afrique, avec des flux de données entre pays",
     "hero.hint": "Faites glisser pour explorer",
+    "hero.orbit": ["Harmonisées", "Échangeables", "Prêtes pour l'IA"],
     "partners.label": "Un effort commun de",
 
     "challenge.eyebrow": "Le défi",

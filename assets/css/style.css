@@ -75,12 +75,12 @@ a { color: inherit; }
 .hero { position: relative; color: #fff; padding-top: var(--header-h); min-height: min(100svh, 900px); display: flex; overflow: hidden;
   background: radial-gradient(120% 90% at 78% 40%, #0f5a41 0%, #0a3a2b 38%, var(--g950) 100%); }
 #globe { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
-.hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; align-items: center; padding-block: clamp(40px, 6vw, 80px) clamp(56px, 7vw, 96px); pointer-events: none; }
+.hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; align-items: center; padding-block: clamp(28px, 3.4vw, 52px) clamp(56px, 6vw, 84px); pointer-events: none; }
 .hero-copy > * { pointer-events: auto; }
 .hero h1 { font-size: clamp(2.3rem, 1.3rem + 4.4vw, 4.4rem); margin-bottom: .25em; }
 .slogan { font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 1rem + 1.3vw, 1.9rem); color: var(--gold-l); margin-bottom: .9em; }
-.hero .lead { color: rgba(255, 255, 255, .82); max-width: 54ch; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 1.6em 0 2.2em; }
+.hero .lead { color: rgba(255, 255, 255, .82); max-width: 50ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 1.4em 0 1.8em; }
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 1rem; transition: transform .2s, box-shadow .2s, background .2s; }
 .btn svg { width: 18px; height: 18px; fill: currentColor; }
 .btn-gold { background: linear-gradient(135deg, var(--gold-l), var(--gold)); color: #1d1602; box-shadow: 0 12px 30px -10px rgba(201, 161, 58, .7); }
@@ -246,6 +246,66 @@ blockquote { margin: 1.6em 0 0; padding: 18px 22px; border-left: 4px solid var(-
 /* ---------- Apparition au défilement ---------- */
 .js .reveal, .js .tilt-group > * { opacity: 0; translate: 0 26px; transition: opacity .7s ease, translate .7s ease, transform .25s ease-out, box-shadow .25s; transition-delay: calc(var(--d, 0) * 90ms), calc(var(--d, 0) * 90ms), 0s, 0s; }
 .js .reveal.in, .js .tilt-group > .in { opacity: 1; translate: 0 0; }
+
+/* ---------- Bannière : finitions ---------- */
+/* En-tête transparent au-dessus de la bannière, opaque dès qu'on défile */
+.site-header { transition: background .35s, box-shadow .35s, border-color .35s; }
+.site-header:not(.scrolled) { background: linear-gradient(180deg, rgba(4, 28, 21, .6), rgba(4, 28, 21, 0)); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: transparent; }
+.site-header:not(.scrolled) .brand-text { color: rgba(255, 255, 255, .72); }
+.site-header:not(.scrolled) .brand-text strong { color: #fff; }
+.site-header:not(.scrolled) .lang { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); }
+.site-header:not(.scrolled) .lang button { color: rgba(255, 255, 255, .8); }
+.site-header:not(.scrolled) .lang button[aria-pressed="true"] { background: var(--gold-l); color: #1d1602; }
+.site-header:not(.scrolled) .burger { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); }
+.site-header:not(.scrolled) .burger i { background: #fff; }
+@media (min-width: 1081px) {
+  .site-header:not(.scrolled) .nav a { color: rgba(255, 255, 255, .88); }
+  .site-header:not(.scrolled) .nav a:hover, .site-header:not(.scrolled) .nav a.active { background: rgba(255, 255, 255, .14); color: #fff; }
+}
+
+/* Fond : halos de lumière qui dérivent lentement */
+.hero { isolation: isolate; background: radial-gradient(110% 90% at 76% 46%, #0d4d38 0%, #08301f 42%, var(--g950) 100%); }
+.hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(90px); pointer-events: none; }
+.hero::before { width: 46vw; height: 46vw; left: -12vw; top: -16vw; background: radial-gradient(circle, rgba(23, 160, 106, .5), transparent 65%); animation: drift 22s ease-in-out infinite alternate; }
+.hero::after { width: 40vw; height: 40vw; right: 2vw; bottom: -20vw; background: radial-gradient(circle, rgba(201, 161, 58, .3), transparent 65%); animation: drift 28s ease-in-out infinite alternate-reverse; }
+@keyframes drift { to { transform: translate3d(6vw, 4vw, 0) scale(1.15); } }
+
+/* Titre et accroche */
+.eyebrow.pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 15px 8px 12px; border-radius: 999px; border: 1px solid rgba(232, 201, 108, .38); background: rgba(232, 201, 108, .08); letter-spacing: .14em; margin-bottom: 1.2em; }
+.eyebrow.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-l); animation: ping 2.2s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(232, 201, 108, .7); } 70%, 100% { box-shadow: 0 0 0 10px rgba(232, 201, 108, 0); } }
+.hero h1 { font-size: clamp(2.4rem, 1.1rem + 4.3vw, 4.4rem); line-height: 1.03; letter-spacing: -.02em; margin-bottom: .3em; }
+.hero h1 span { display: block; }
+.hero h1 .hl { font-style: italic; padding: 0 .08em .14em 0; margin-bottom: -.14em; background: linear-gradient(100deg, #f6dc8c 0%, #c9a13a 40%, #fbeec0 62%, #c9a13a 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: sheen 7s ease-in-out infinite alternate; }
+@keyframes sheen { to { background-position: 100% 0; } }
+.slogan { color: rgba(255, 255, 255, .94); font-size: clamp(1.15rem, 1rem + .8vw, 1.6rem); margin-bottom: .7em; }
+.slogan::before { content: ""; display: inline-block; vertical-align: middle; width: 40px; height: 2px; margin-right: 14px; background: linear-gradient(90deg, var(--gold-l), rgba(232, 201, 108, .15)); }
+
+/* Boutons et chiffres */
+.btn-gold { position: relative; overflow: hidden; }
+.btn-gold::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); transform: translateX(-120%); animation: sweep 5s ease-in-out infinite; }
+@keyframes sweep { 0%, 62% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.hero-stats div { position: relative; background: linear-gradient(160deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .03)); }
+.hero-stats div::before { content: ""; position: absolute; left: 16px; right: 16px; top: -1px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--gold-l), rgba(232, 201, 108, 0)); }
+
+/* Entrée en scène du texte */
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+.js .hero-copy > *:not(h1), .js .hero h1 span { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+.js .hero-copy > .eyebrow { animation-delay: .05s; }
+.js .hero h1 span:nth-child(1) { animation-delay: .15s; }
+.js .hero h1 span:nth-child(2) { animation-name: rise, sheen; animation-duration: .9s, 7s; animation-timing-function: cubic-bezier(.2, .7, .2, 1), ease-in-out; animation-iteration-count: 1, infinite; animation-direction: normal, alternate; animation-delay: .27s, 0s; }
+.js .hero h1 span:nth-child(3) { animation-delay: .39s; }
+.js .hero-copy > .slogan { animation-delay: .55s; }
+.js .hero-copy > .lead { animation-delay: .65s; }
+.js .hero-copy > .cta { animation-delay: .75s; }
+.js .hero-copy > .hero-stats { animation-delay: .85s; }
+
+/* Invitation à défiler */
+.scroll-cue { position: absolute; left: 50%; bottom: 30px; width: 26px; height: 42px; margin-left: -13px; border: 1.5px solid rgba(255, 255, 255, .45); border-radius: 14px; }
+.scroll-cue i { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--gold-l); animation: wheel 1.8s ease-in-out infinite; }
+@keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70%, 100% { transform: translateY(14px); opacity: 0; } }
+@media (max-width: 900px), (max-height: 780px) { .scroll-cue { display: none; } }
+@media (max-width: 620px) { .slogan::before { width: 24px; margin-right: 10px; } }
 
 /* ---------- Adaptation aux écrans ---------- */
 @media (max-width: 1080px) {
