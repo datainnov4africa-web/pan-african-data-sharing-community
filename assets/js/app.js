@@ -81,6 +81,7 @@
     });
     var p = '<h4 style="--c:var(--' + selected + ')"><i></i>' + esc(st[selected][0]) + '</h4><p class="def">' + esc(st[selected][1]) + "</p>" + chips(lists[selected]);
     if (lists[selected + "Reg"]) p += "<h5>" + esc(t("progress.regional")) + "</h5>" + chips(lists[selected + "Reg"]);
+    if (lists[selected + "Other"]) p += "<h5>" + esc(t("progress.other")) + "</h5>" + chips(lists[selected + "Other"]);
     $("#statusPanel").innerHTML = p;
     // un clic sur une tuile ou un pays met en évidence les pays du même statut
     var map = $("#map");

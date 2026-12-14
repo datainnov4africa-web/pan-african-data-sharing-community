@@ -65,6 +65,7 @@ window.I18N = {
     "progress.mapTitle": "ODP 2.0 deployments across Africa, December 2026",
     "progress.mapAlt": "Map of Africa showing each country's ODP 2.0 deployment status",
     "progress.regional": "Regional",
+    "progress.other": "Other institutions",
     "progress.source": "Source: AfDB, Africa Information Highway – ODP 2.0 implementations tracker, December 2026.",
     "progress.partnersTitle": "Delivered with partners",
     "progress.partners": [
@@ -86,7 +87,8 @@ window.I18N = {
       betaReg: "COMESA, ECOWAS, IGAD, SADC, UEMOA, UMA, WAMA",
       alpha: "Burundi, Cameroon, Central African Republic, Chad, Eswatini, Madagascar, Zambia",
       alphaReg: "AFRISTAT, CEMAC, EAC",
-      soon: "Comoros, Republic of the Congo, Tunisia, Cameroon, BEAC, Equatorial Guinea, Ethiopia, Gabon, Statistics Botswana"
+      soon: "Comoros, Republic of the Congo, Tunisia, Equatorial Guinea, Ethiopia, Gabon",
+      soonOther: "BEAC, Statistics Botswana"
     },
 
     "pillars.eyebrow": "What the Community will deliver",
@@ -211,6 +213,7 @@ window.I18N = {
     "progress.mapTitle": "Déploiements d'ODP 2.0 en Afrique, décembre 2026",
     "progress.mapAlt": "Carte de l'Afrique montrant le statut de déploiement d'ODP 2.0 de chaque pays",
     "progress.regional": "Niveau régional",
+    "progress.other": "Autres institutions",
     "progress.source": "Source : BAD, Africa Information Highway – suivi des déploiements d'ODP 2.0, décembre 2026.",
     "progress.partnersTitle": "Des actions menées avec des partenaires",
     "progress.partners": [
@@ -232,7 +235,8 @@ window.I18N = {
       betaReg: "COMESA, CEDEAO, IGAD, SADC, UEMOA, UMA, AMAO",
       alpha: "Burundi, Cameroun, République centrafricaine, Tchad, Eswatini, Madagascar, Zambie",
       alphaReg: "AFRISTAT, CEMAC, CAE",
-      soon: "Comores, République du Congo, Tunisie, Cameroun, BEAC, Guinée équatoriale, Éthiopie, Gabon, Statistics Botswana"
+      soon: "Comores, République du Congo, Tunisie, Guinée équatoriale, Éthiopie, Gabon",
+      soonOther: "BEAC, Statistics Botswana"
     },
 
     "pillars.eyebrow": "Ce que la Communauté apportera",
